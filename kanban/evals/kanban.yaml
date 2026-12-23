@@ -1,0 +1,17 @@
+# The kanban element: records as cards in columns.
+- name: kanban-todos
+  request: my todos as a kanban board
+  expect:
+    elements: [x at c]
+    contains: [kanban $todos]
+- name: kanban-by-category
+  request: my parts on a board, by category
+  expect:
+    contains: [kanban $parts, by=category]
+- name: kanban-patch
+  request: show these as a board instead
+  current: |
+    @gml 1
+    tb1 c $todos[done=no]{title,due}
+  expect:
+    contains: [kanban $todos]

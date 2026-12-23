@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "name": "gauge",
+  "version": "1.0.0",
+  "title": "Gauge",
+  "description": "One number on a dial, between a lowest and a highest value.",
+  "author": "Guin",
+  "license": "MIT",
+  "about": "A dial for one number: the first number the reference gives, from `min` to `max`.",
+  "elements": {
+    "gauge": {
+      "description": "A half-circle dial showing one number (the reference's first number), with a label under it.",
+      "example": "x1 e gauge $usage[day=today]{used} max=100 unit=%",
+      "options": {
+        "min": {"type": "number", "default": 0},
+        "max": {"type": "number", "default": 100},
+        "label": {"type": "text", "default": ""},
+        "unit": {"type": "text", "default": ""}
+      },
+      "size": [10, 7]
+    }
+  }
+}

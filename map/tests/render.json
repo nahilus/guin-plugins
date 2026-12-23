@@ -1,0 +1,15 @@
+{
+  "description": "two pins, tiles from OpenStreetMap, the pins as targets, and the credit",
+  "call": {
+    "group": "elements", "name": "map", "fn": "render",
+    "args": {"input": {"options": {"zoom": 12}, "lines": [], "cell_px": 16, "font_size": 14, "max": {"w": 48, "h": 32}, "data": [],
+      "lookup": [{"id": "17", "label": "Raffles Medical", "lat": 1.3006, "lon": 103.8574}, {"id": "4", "label": "Jurong Clinic", "lat": 1.333, "lon": 103.74}]}}
+  },
+  "like": {"w": 32, "h": 20},
+  "contains": [
+    {"kind": "image", "url": "https://tile.openstreetmap.org/12/3229/2032.png"},
+    {"kind": "circle", "id": "17", "label": "Raffles Medical"},
+    {"kind": "circle", "id": "4", "label": "Jurong Clinic"},
+    {"kind": "text", "text": "© OpenStreetMap contributors"}
+  ]
+}

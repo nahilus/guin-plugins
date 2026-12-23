@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "name": "map",
+  "version": "1.0.0",
+  "title": "Map",
+  "description": "Records with addresses or coordinates as pins on an OpenStreetMap map.",
+  "author": "Guin",
+  "license": "MIT",
+  "homepage": "https://www.openstreetmap.org",
+  "about": "A map of records: give it a reference whose first field names each pin, with an address field (or lat and lon fields).",
+  "elements": {
+    "map": {
+      "description": "Pins on a map, one per record: the first field is the pin's name; an `address` field (or `field=`) is looked up, or `lat` and `lon` fields are used as they are. `zoom` (1 to 17) is chosen to fit the pins unless given.",
+      "example": "x1 c map $clinics{name,address}",
+      "options": {
+        "field": {"type": "text", "description": "the field with the address to look up (default: address)"},
+        "zoom": {"type": "number"}
+      },
+      "size": [32, 20],
+      "lookup": true
+    }
+  },
+  "permissions": {
+    "send_element_data": ["nominatim.openstreetmap.org", "tile.openstreetmap.org"]
+  }
+}

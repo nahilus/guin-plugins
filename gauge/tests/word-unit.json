@@ -1,0 +1,62 @@
+{
+  "description": "11 servos: a word unit goes after a space",
+  "call": {
+    "group": "elements",
+    "name": "gauge",
+    "fn": "render",
+    "args": {
+      "input": {
+        "options": {
+          "min": 0,
+          "max": 20,
+          "label": "",
+          "unit": "servos"
+        },
+        "lines": [],
+        "cell_px": 16,
+        "font_size": 14,
+        "max": {
+          "w": 48,
+          "h": 32
+        },
+        "data": [
+          {
+            "ref": "$parts{sum(qty)}",
+            "columns": [
+              "total qty"
+            ],
+            "rows": [
+              [
+                11
+              ]
+            ],
+            "ids": []
+          }
+        ]
+      }
+    }
+  },
+  "like": {
+    "parts": [
+      {
+        "kind": "wedge",
+        "fill": "line"
+      },
+      {
+        "kind": "wedge",
+        "end": 9,
+        "fill": "accent"
+      },
+      {
+        "kind": "text",
+        "text": "11 servos",
+        "size": "title"
+      },
+      {
+        "kind": "text",
+        "text": "total qty",
+        "size": "small"
+      }
+    ]
+  }
+}

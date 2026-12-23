@@ -1,0 +1,20 @@
+# The map element: x elements of type map, with a reference to records with addresses.
+- name: map-clinics
+  request: my clinics on a map
+  expect:
+    new_view: true
+    elements: [x at c]
+    contains: [x1 c map $clinics]
+- name: map-last-month
+  request: show last month's clinic visits on a map
+  expect:
+    elements: [x at c]
+    refs: [{collection: clinics, filter: {visited: [last-month, 2026-11]}}]
+- name: map-beside-table
+  request: add a map of these
+  current: |
+    @gml 1
+    tb1 c $clinics{name,address}
+  expect:
+    patch: true
+    elements: [tb at c, x at *]

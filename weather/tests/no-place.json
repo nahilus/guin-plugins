@@ -1,0 +1,5 @@
+{
+  "description": "no place in the filter and none in the settings is an error that says what to write",
+  "call": {"group": "collections", "name": "forecast", "fn": "sync", "args": {"query": null}},
+  "error": "name a place"
+}

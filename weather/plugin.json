@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "name": "weather",
+  "version": "1.0.0",
+  "title": "Weather",
+  "description": "The week's forecast for any place, from Open-Meteo.",
+  "author": "Guin",
+  "license": "MIT",
+  "homepage": "https://open-meteo.com",
+  "about": "The forecast is $weather_forecast, by place and day; name the place in the filter: $weather_forecast[place=\"New York\"]{date,summary,high,low,rain}. Without a place, use one from PREFERENCES, or ask. high and low are °C, rain is the chance of rain in %.",
+  "collections": {
+    "forecast": {
+      "description": "the next 7 days for a place: summary, high and low in °C, chance of rain in %",
+      "fields": {"place": "text", "date": "date", "summary": "text", "high": "number", "low": "number", "rain": "number"},
+      "title": "summary",
+      "max_age": 30,
+      "per_query": true
+    }
+  },
+  "settings": {
+    "place": {"type": "text", "title": "Your place", "description": "Used when a reference names none", "default": ""}
+  },
+  "permissions": {
+    "network": ["geocoding-api.open-meteo.com", "api.open-meteo.com"]
+  }
+}

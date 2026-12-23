@@ -1,0 +1,17 @@
+{
+  "description": "62 of 100: the accent arc goes 62% of the way round",
+  "call": {
+    "group": "elements", "name": "gauge", "fn": "render",
+    "args": {"input": {"options": {"min": 0, "max": 100, "label": "", "unit": "%"}, "lines": [], "cell_px": 16, "font_size": 14, "max": {"w": 48, "h": 32},
+      "data": [{"ref": "$usage[day=today]{used}", "columns": ["used"], "rows": [[62]], "ids": [3]}]}}
+  },
+  "like": {
+    "w": 10,
+    "parts": [
+      {"kind": "wedge", "start": -90, "end": 90, "fill": "line"},
+      {"kind": "wedge", "start": -90, "end": 21.6, "fill": "accent"},
+      {"kind": "text", "text": "62%", "size": "title"},
+      {"kind": "text", "text": "used", "size": "small"}
+    ]
+  }
+}

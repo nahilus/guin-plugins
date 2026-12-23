@@ -1,0 +1,22 @@
+{
+  "api": 1,
+  "name": "obsidian",
+  "version": "1.0.0",
+  "title": "Obsidian",
+  "description": "The notes of an Obsidian vault, or any folder of Markdown files.",
+  "author": "Guin",
+  "license": "MIT",
+  "about": "The user's notes are $obsidian_notes: title, folder, tags (space-separated, like '#work #idea'), the text in body, the notes it links to in links, and when it was last changed. Find notes by meaning with ~: $obsidian_notes~\"garden plans\"{title,folder}. Show one note's text with $obsidian_notes#12.body.",
+  "collections": {
+    "notes": {
+      "description": "one row per Markdown note",
+      "fields": {"title": "text", "folder": "text", "tags": "text", "body": "markdown", "links": "text", "changed": "date"},
+      "title": "title",
+      "searchable": ["title", "body"],
+      "max_age": 5
+    }
+  },
+  "permissions": {
+    "files": "your Obsidian vault (or any folder of .md files)"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "a header, quoted cells with commas and quotes, an empty cell and a blank line",
+  "call": {"group": "collections", "name": "rows", "fn": "sync"},
+  "files": {
+    "money/expenses.csv": "date,what,amount\n2026-12-01,\"Coffee, large\",4.50\n\n2026-12-02,\"The \"\"good\"\" pens\",\n"
+  },
+  "expect": [
+    {"key": "money/expenses|2", "file": "money/expenses", "line": 2, "cells": "date: 2026-12-01 · what: Coffee, large · amount: 4.50"},
+    {"key": "money/expenses|3", "file": "money/expenses", "line": 3, "cells": "date: 2026-12-02 · what: The \"good\" pens"}
+  ]
+}

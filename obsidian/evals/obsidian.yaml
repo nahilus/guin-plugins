@@ -1,0 +1,13 @@
+# Obsidian notes: searched by meaning, one note's text as a value.
+- name: obsidian-search
+  request: my notes about garden plans
+  expect:
+    refs: [{collection: obsidian_notes, search: garden}]
+- name: obsidian-tagged
+  request: notes tagged work
+  expect:
+    refs: [{collection: obsidian_notes, filter: {tags: ["#work", work]}}]
+- name: obsidian-recent
+  request: the notes I changed this week
+  expect:
+    refs: [{collection: obsidian_notes, filter: {changed: [this-week]}}]

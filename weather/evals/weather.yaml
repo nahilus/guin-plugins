@@ -1,0 +1,16 @@
+# The weather plug-in: the forecast is a collection, filtered by place.
+- name: weather-new-york
+  request: what's the weather in New York this week?
+  expect:
+    new_view: true
+    refs: [{collection: weather_forecast, filter: {place: [New York]}}]
+- name: weather-from-preferences
+  request: will it rain tomorrow?
+  preferences: [I live in Singapore]
+  expect:
+    refs: [{collection: weather_forecast, filter: {place: [Singapore]}}]
+- name: weather-table-fields
+  request: the forecast for London, with highs and lows
+  expect:
+    elements: [tb at c]
+    refs: [{collection: weather_forecast, filter: {place: [London]}, fields: [high, low]}]

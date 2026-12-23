@@ -1,0 +1,16 @@
+# Calendar files: events by their start.
+- name: ics-this-week
+  request: my meetings this week
+  expect:
+    new_view: true
+    refs: [{collection: ics_events, filter: {starts: [this-week]}}]
+- name: ics-tomorrow
+  request: what's on my calendar tomorrow?
+  expect:
+    refs: [{collection: ics_events, filter: {starts: [tomorrow, 2026-12-18]}}]
+- name: ics-search
+  request: when is my next dentist appointment?
+  expect:
+    # A search or a filter on the title: both find it (Haiku writes `title~dentist`).
+    refs: [{collection: ics_events}]
+    contains: [dentist]

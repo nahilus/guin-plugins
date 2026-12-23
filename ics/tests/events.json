@@ -1,0 +1,14 @@
+{
+  "description": "a one-off event, an all-day event and a weekly meeting with a skipped week",
+  "call": {"group": "collections", "name": "events", "fn": "sync", "now": "2026-12-14T08:00:00+08:00"},
+  "files": {
+    "work.ics": "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:1\r\nSUMMARY:Dentist\r\nLOCATION:Raffles Medical\r\nDTSTART:20261216T013000Z\r\nDTEND:20261216T020000Z\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:2\r\nSUMMARY:Team offsite\r\nDTSTART;VALUE=DATE:20261218\r\nDTEND;VALUE=DATE:20261219\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:3\r\nSUMMARY:Stand-up\r\nDTSTART;TZID=Asia/Singapore:20261214T093000\r\nDTEND;TZID=Asia/Singapore:20261214T094500\r\nRRULE:FREQ=WEEKLY;BYDAY=MO,TH;COUNT=4\r\nEXDATE;TZID=Asia/Singapore:20261217T093000\r\nDESCRIPTION:Bring\\nupdates\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  },
+  "expect": [
+    {"key": "1|2026-12-16 09:30", "title": "Dentist", "starts": "2026-12-16 09:30", "ends": "2026-12-16 10:00", "location": "Raffles Medical", "calendar": "work", "notes": null},
+    {"key": "2|2026-12-18", "title": "Team offsite", "starts": "2026-12-18", "ends": "2026-12-18", "location": null, "calendar": "work", "notes": null},
+    {"key": "3|2026-12-14 09:30", "title": "Stand-up", "starts": "2026-12-14 09:30", "ends": "2026-12-14 09:45", "location": null, "calendar": "work", "notes": "Bring\nupdates"},
+    {"key": "3|2026-12-21 09:30", "title": "Stand-up", "starts": "2026-12-21 09:30", "ends": "2026-12-21 09:45", "location": null, "calendar": "work", "notes": "Bring\nupdates"},
+    {"key": "3|2026-12-24 09:30", "title": "Stand-up", "starts": "2026-12-24 09:30", "ends": "2026-12-24 09:45", "location": null, "calendar": "work", "notes": "Bring\nupdates"}
+  ]
+}

@@ -1,0 +1,13 @@
+# CSV files: rows by file, searched with ~.
+- name: csv-a-file
+  request: show my expenses spreadsheet
+  expect:
+    refs: [{collection: csv_rows, filter: {file: [expenses]}}]
+- name: csv-search
+  request: find the coffee rows in my expenses csv
+  expect:
+    refs: [{collection: csv_rows, search: coffee}]
+- name: csv-how-many
+  request: how many rows are in my expenses file?
+  expect:
+    refs: [{collection: csv_rows, filter: {file: [expenses]}, fields: [count]}]

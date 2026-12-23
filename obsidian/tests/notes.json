@@ -1,0 +1,15 @@
+{
+  "description": "front matter tags, #tags in the text, wiki links, and a note deleted since the last sync",
+  "call": {"group": "collections", "name": "notes", "fn": "sync"},
+  "store": {"seen": {"Old.md": 1700000000}},
+  "files": {
+    "Projects/Garden.md": "---\ntags: [home, plans]\n---\n# Garden\nPlant tomatoes in [[Spring]]. #todo\nSee [[Seeds|my seeds]].\n"
+  },
+  "expect": {
+    "upsert": [
+      {"key": "Projects/Garden.md", "title": "Garden", "folder": "Projects", "tags": "#home #plans #todo", "body": "# Garden\nPlant tomatoes in [[Spring]]. #todo\nSee [[Seeds|my seeds]].", "links": "Spring, Seeds", "changed": "2026-12-01"}
+    ],
+    "remove": ["Old.md"]
+  },
+  "modified": 1796083200
+}

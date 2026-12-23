@@ -1,0 +1,21 @@
+{
+  "description": "two columns from the `by` field, cards with their records' ids",
+  "call": {
+    "group": "elements", "name": "kanban", "fn": "render",
+    "args": {"input": {"options": {"by": "status"}, "lines": [], "cell_px": 16, "font_size": 14, "max": {"w": 48, "h": 32},
+      "data": [{"ref": "$tasks{title,status}", "columns": ["title", "status"], "rows": [["Write docs", "doing"], ["Ship it", "todo"], ["Tests", "doing"]], "ids": [4, 9, 12]}]}}
+  },
+  "like": {
+    "w": 22,
+    "parts": [
+      {"kind": "text", "text": "doing · 2"},
+      {"kind": "box", "id": "4", "label": "Write docs"},
+      {"kind": "text", "text": "Write docs"},
+      {"kind": "box", "id": "12", "label": "Tests"},
+      {"kind": "text", "text": "Tests"},
+      {"kind": "text", "text": "todo · 1"},
+      {"kind": "box", "id": "9", "label": "Ship it"},
+      {"kind": "text", "text": "Ship it"}
+    ]
+  }
+}

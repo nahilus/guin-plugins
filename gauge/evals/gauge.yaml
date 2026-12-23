@@ -1,0 +1,14 @@
+# The gauge element: one number on a dial.
+- name: gauge-usage
+  request: show today's use as a gauge
+  expect:
+    elements: [x at *]
+    contains: [gauge $usage]
+- name: gauge-max
+  request: a dial of how many servos I have, out of 20
+  expect:
+    contains: [gauge $parts, max=20]
+- name: gauge-not-for-lists
+  request: list my parts
+  expect:
+    not_contains: [gauge]

@@ -1,0 +1,18 @@
+{
+  "description": "an address is looked up once and kept; a record with coordinates isn't looked up",
+  "call": {
+    "group": "elements", "name": "map", "fn": "lookup",
+    "args": {"input": {"options": {}, "lines": [], "cell_px": 16, "font_size": 14, "max": {"w": 48, "h": 32},
+      "data": [{"ref": "$clinics{name,address}", "columns": ["name", "address", "lat", "lon"],
+        "rows": [["Raffles Medical", "585 North Bridge Road, Singapore", null, null], ["Jurong Clinic", "", 1.333, 103.74]], "ids": [17, 4]}]}}
+  },
+  "http": [
+    {"url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=585%20North%20Bridge%20Road%2C%20Singapore", "status": 200,
+     "body": [{"lat": "1.3006", "lon": "103.8574", "display_name": "585 North Bridge Road"}]}
+  ],
+  "expect": [
+    {"id": "17", "label": "Raffles Medical", "lat": 1.3006, "lon": 103.8574},
+    {"id": "4", "label": "Jurong Clinic", "lat": 1.333, "lon": 103.74}
+  ],
+  "store_after": {"geo:585 North Bridge Road, Singapore": {"lat": 1.3006, "lon": 103.8574}}
+}

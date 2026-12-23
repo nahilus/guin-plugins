@@ -1,0 +1,22 @@
+{
+  "api": 1,
+  "name": "ics",
+  "version": "1.0.0",
+  "title": "Calendar files",
+  "description": "Events from .ics calendar files in a folder you choose.",
+  "author": "Guin",
+  "license": "MIT",
+  "about": "Calendar events are $ics_events, with starts and ends as dates and times: this week's are $ics_events[starts=this-week;sort=starts]{title,starts,location}. Repeating events are listed once for each time, from a month ago to half a year ahead.",
+  "collections": {
+    "events": {
+      "description": "one row per event, repeats included",
+      "fields": {"title": "text", "starts": "date", "ends": "date", "location": "text", "calendar": "text", "notes": "markdown"},
+      "title": "title",
+      "searchable": ["title", "notes"],
+      "max_age": 5
+    }
+  },
+  "permissions": {
+    "files": "a folder with your .ics calendar files"
+  }
+}

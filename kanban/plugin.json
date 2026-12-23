@@ -1,0 +1,20 @@
+{
+  "api": 1,
+  "name": "kanban",
+  "version": "1.0.0",
+  "title": "Kanban board",
+  "description": "Records as cards in columns, one column per value of a field.",
+  "author": "Guin",
+  "license": "MIT",
+  "about": "A board of any records, a column for each value of one field.",
+  "elements": {
+    "kanban": {
+      "description": "Cards in columns. The reference's first field is each card's text; `by` names the field whose values are the columns (default: the second field).",
+      "example": "x1 c kanban $todos[done=no]{title,due} by=due",
+      "options": {
+        "by": {"type": "text", "description": "the field that makes the columns"}
+      },
+      "size": [34, 14]
+    }
+  }
+}

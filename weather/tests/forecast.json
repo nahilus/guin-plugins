@@ -1,0 +1,21 @@
+{
+  "description": "a forecast for the place in the reference's filter",
+  "call": {
+    "group": "collections", "name": "forecast", "fn": "sync",
+    "args": {"query": {"filter": [{"field": "place", "op": "=", "values": ["New York"]}]}},
+    "now": "2026-12-18T09:00:00-05:00"
+  },
+  "http": [
+    {"url": "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=New%20York", "status": 200,
+     "body": {"results": [{"name": "New York", "latitude": 40.71, "longitude": -74.01, "country": "United States"}]}},
+    {"url": "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto", "status": 200,
+     "body": {"daily": {"time": ["2026-12-18", "2026-12-19"], "weather_code": [3, 71], "temperature_2m_max": [4.6, 1.2], "temperature_2m_min": [-1.4, -3.0], "precipitation_probability_max": [10, 80]}}}
+  ],
+  "expect": {
+    "upsert": [
+      {"key": "New York|2026-12-18", "place": "New York", "date": "2026-12-18", "summary": "Cloudy", "high": 5, "low": -1, "rain": 10},
+      {"key": "New York|2026-12-19", "place": "New York", "date": "2026-12-19", "summary": "Light snow", "high": 1, "low": -3, "rain": 80}
+    ],
+    "remove": []
+  }
+}
