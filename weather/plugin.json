@@ -1,13 +1,14 @@
 {
   "api": 1,
   "name": "weather",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Weather",
   "description": "The week's forecast for any place, from Open-Meteo.",
   "author": "Guin",
   "license": "MIT",
   "homepage": "https://open-meteo.com",
   "about": "The forecast is $weather_forecast, by place and day; name the place in the filter: $weather_forecast[place=\"New York\"]{date,summary,high,low,rain}. Without a place, use one from PREFERENCES, or ask. high and low are °C, rain is the chance of rain in %.",
+  "words": ["snow", "sunny", "umbrella", "temperature", "degree", "celsius", "humid", "humidity", "storm"],
   "collections": {
     "forecast": {
       "description": "the next 7 days for a place: summary, high and low in °C, chance of rain in %",

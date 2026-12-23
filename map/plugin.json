@@ -1,13 +1,14 @@
 {
   "api": 1,
   "name": "map",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Map",
   "description": "Records with addresses or coordinates as pins on an OpenStreetMap map.",
   "author": "Guin",
   "license": "MIT",
   "homepage": "https://www.openstreetmap.org",
   "about": "A map of records: give it a reference whose first field names each pin, with an address field (or lat and lon fields).",
+  "words": ["nearby", "nearest"],
   "elements": {
     "map": {
       "description": "Pins on a map, one per record: the first field is the pin's name; an `address` field (or `field=`) is looked up, or `lat` and `lon` fields are used as they are. `zoom` (1 to 17) is chosen to fit the pins unless given.",

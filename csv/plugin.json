@@ -1,12 +1,13 @@
 {
   "api": 1,
   "name": "csv",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "CSV files",
   "description": "The rows of .csv spreadsheets in a folder you choose.",
   "author": "Guin",
   "license": "MIT",
   "about": "Rows of the user's CSV files are $csv_rows: file is the file's name without .csv, line its row number (the header is 1, blank lines skipped), cells the row as 'column: value · column: value'. Search them with ~: $csv_rows[file=expenses]~\"coffee\"{line,cells}.",
+  "words": ["excel"],
   "collections": {
     "rows": {
       "description": "one row per line of each file, under its header",

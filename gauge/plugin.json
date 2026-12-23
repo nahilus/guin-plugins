@@ -1,12 +1,13 @@
 {
   "api": 1,
   "name": "gauge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Gauge",
   "description": "One number on a dial, between a lowest and a highest value.",
   "author": "Guin",
   "license": "MIT",
   "about": "A dial for one number: the first number the reference gives, from `min` to `max`.",
+  "words": ["speedometer", "meter"],
   "elements": {
     "gauge": {
       "description": "A half-circle dial showing one number (the reference's first number), with a label under it.",
